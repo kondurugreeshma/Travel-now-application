@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - TravelNow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-blue-50">
+
+  <!-- Navbar -->
+  <header class="bg-blue-600 text-white p-4 flex justify-between items-center shadow-md">
+    <h1 class="text-2xl font-bold">TravelNow</h1>
+    <nav class="space-x-6 hidden md:block">
+      <a href="index.html" class="hover:text-blue-200">Home</a>
+      <a href="destinations.html" class="hover:text-blue-200">Destinations</a>
+      <a href="booking.html" class="hover:text-blue-200">Booking</a>
+      <a href="contact.html" class="hover:text-blue-200">Contact</a>
+        <!-- add this inside your <nav> with other links -->
+      <a href="./mybookings.html" class="hover:text-blue-200">My Bookings</a>
+    </nav>
+    <a href="signin.html">
+      <button class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-blue-100">Sign In</button>
+    </a>
+  </header>
+
+  <div class="max-w-2xl mx-auto mt-16 bg-white shadow rounded-xl p-8">
+    <h2 class="text-2xl font-bold text-blue-600 mb-6 text-center">Contact Us</h2>
+    <form class="space-y-4">
+      <input type="text" placeholder="Your Name" class="w-full border p-3 rounded-md">
+      <input type="email" placeholder="Your Email" class="w-full border p-3 rounded-md">
+      <textarea placeholder="Your Message" class="w-full border p-3 rounded-md" rows="5"></textarea>
+      <button class="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700">Send Message</button>
+    </form>
+    <div class="text-center mt-6">
+      <p>📍 123 Travel Street, City, Country</p>
+      <p>📞 +1 234 567 890</p>
+    </div>
+  </div>
+
+  <footer class="bg-blue-600 text-white text-center py-6 mt-10">
+    <p>&copy; 2025 TravelNow. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up - TravelNow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-gradient-to-b from-blue-200 via-blue-100 to-blue-200 min-h-screen">
+
+  <!-- Navbar -->
+  <header class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-4 flex justify-between items-center shadow-lg sticky top-0 z-50">
+    <h1 class="text-2xl font-bold">TravelNow</h1>
+    <nav class="space-x-6 hidden md:flex font-medium">
+      <a href="./index.html" class="hover:text-blue-200">Home</a>
+      <a href="./destinations.html" class="hover:text-blue-200">Destinations</a>
+      <a href="./booking.html" class="hover:text-blue-200">Booking</a>
+      <a href="./contact.html" class="hover:text-blue-200">Contact</a>
+      <a href="./mybookings.html" class="hover:text-blue-200">My Bookings</a>
+    </nav>
+    <a href="./signin.html" class="bg-white text-blue-700 px-5 py-2 rounded-full font-semibold shadow hover:scale-105 transition hover:bg-blue-100">Sign In</a>
+  </header>
+
+  <!-- Sign Up Form -->
+  <main class="flex justify-center items-center mt-12 px-4">
+    <form id="signupForm" class="bg-white/90 backdrop-blur-md shadow-2xl rounded-3xl p-8 w-full max-w-md space-y-6 border border-blue-200">
+      <h2 class="text-3xl font-bold text-center text-blue-700">Create an account</h2>
+
+      <!-- Full name -->
+      <div>
+        <label class="block text-gray-700 font-medium mb-1" for="name">Full name</label>
+        <input type="text" id="name" required
+          class="w-full p-3 rounded-xl border bg-white border-blue-300 focus:ring-2 focus:ring-blue-400 transition"
+          placeholder="Your full name" />
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="block text-gray-700 font-medium mb-1" for="email">Email</label>
+        <input type="email" id="email" required
+          class="w-full p-3 rounded-xl border bg-white border-blue-300 focus:ring-2 focus:ring-blue-400 transition"
+          placeholder="you@example.com" />
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label class="block text-gray-700 font-medium mb-1" for="password">Password</label>
+        <input type="password" id="password" required minlength="6"
+          class="w-full p-3 rounded-xl border bg-white border-blue-300 focus:ring-2 focus:ring-blue-400 transition"
+          placeholder="Choose a password (min 6 chars)" />
+      </div>
+
+      <!-- Confirm password -->
+      <div>
+        <label class="block text-gray-700 font-medium mb-1" for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" required minlength="6"
+          class="w-full p-3 rounded-xl border bg-white border-blue-300 focus:ring-2 focus:ring-blue-400 transition"
+          placeholder="Repeat your password" />
+      </div>
+
+      <!-- Error area -->
+      <p id="errorMsg" class="text-red-600 text-center hidden"></p>
+
+      <!-- Sign Up Button -->
+      <button type="submit"
+        class="w-full bg-gradient-to-r from-blue-600 to-blue-500 text-white px-6 py-3 rounded-2xl shadow-md hover:scale-105 hover:from-blue-700 hover:to-blue-600 transition font-semibold">
+        Create account
+      </button>
+
+      <p class="text-center text-sm text-gray-700">
+        Already have an account?
+        <a href="./signin.html" class="text-blue-600 font-semibold hover:underline">Sign In</a>
+      </p>
+    </form>
+  </main>
+
+  <script>
+    // Signup logic: store users in localStorage under travelnow_users (array)
+    function getUsers(){
+      return JSON.parse(localStorage.getItem('travelnow_users') || '[]');
+    }
+    function setUsers(u){ localStorage.setItem('travelnow_users', JSON.stringify(u)); }
+
+    function generateSession(email){
+      localStorage.setItem('travelnow_loggedIn', 'true');
+      localStorage.setItem('travelnow_loggedInEmail', email);
+    }
+
+    document.getElementById('signupForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirmPassword').value;
+      const errorEl = document.getElementById('errorMsg');
+      errorEl.classList.add('hidden');
+      errorEl.textContent = '';
+
+      if(!name || !email || !password || !confirm){
+        errorEl.textContent = 'Please fill all fields.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      if(password.length < 6){
+        errorEl.textContent = 'Password must be at least 6 characters.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      if(password !== confirm){
+        errorEl.textContent = 'Passwords do not match.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      // check duplicate
+      const users = getUsers();
+      if(users.find(u => u.email === email)){
+        errorEl.textContent = 'An account with that email already exists. Try signing in.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      // create and save user (store plain-text for demo only; don't do this in production)
+      const newUser = { name, email, password, created_at: new Date().toISOString() };
+      users.push(newUser);
+      setUsers(users);
+
+      // auto-login
+      generateSession(email);
+
+      // redirect to home
+      window.location.href = './index.html';
+    });
+  </script>
+</body>
+</html>

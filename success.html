@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Booking Successful - TravelNow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { min-height: 100vh; }
+  </style>
+</head>
+
+<body class="font-sans bg-gradient-to-b from-blue-200 via-blue-100 to-blue-200 min-h-screen">
+
+  <!-- Navbar -->
+  <header class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-4 flex justify-between items-center shadow-lg sticky top-0 z-50">
+    <h1 class="text-2xl font-bold">TravelNow</h1>
+    <nav class="space-x-6 hidden md:flex font-medium">
+      <a href="./index.html" class="hover:text-blue-200">Home</a>
+      <a href="./destinations.html" class="hover:text-blue-200">Destinations</a>
+      <a href="./booking.html" class="hover:text-blue-200">Booking</a>
+      <a href="./contact.html" class="hover:text-blue-200">Contact</a>
+      <a href="./mybookings.html" class="hover:text-blue-200">My Bookings</a>
+    </nav>
+  </header>
+
+  <main class="flex justify-center items-center mt-16 px-4">
+    <section class="bg-white shadow-2xl rounded-3xl p-8 w-full max-w-xl border border-blue-200">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold text-blue-700">Booking Successful 🎉</h2>
+        <p class="text-gray-700 mt-2">Your trip has been booked successfully!</p>
+      </div>
+
+      <div id="details" class="mt-6 bg-blue-50 p-5 rounded-xl border border-blue-200 min-h-[72px]"></div>
+
+      <div class="mt-6 flex gap-4">
+        <button id="printBtn" class="flex-1 bg-green-600 text-white px-4 py-3 rounded-xl shadow hover:bg-green-700 transition">
+          Print Ticket
+        </button>
+        <a href="./index.html" class="flex-1 text-center bg-blue-600 text-white px-4 py-3 rounded-xl shadow hover:bg-blue-700 transition">
+          Back to Home
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- external script file (must be in same folder) -->
+  <script src="./success.js"></script>
+</body>
+</html>

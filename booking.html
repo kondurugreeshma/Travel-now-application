@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking - TravelNow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-gradient-to-b from-blue-200 via-blue-100 to-blue-200 min-h-screen">
+
+  <!-- Navbar -->
+  <header class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-4 flex justify-between items-center shadow-lg sticky top-0 z-50">
+    <h1 class="text-2xl font-bold">TravelNow</h1>
+    <nav class="space-x-6 hidden md:flex font-medium">
+      <a href="./index.html" class="hover:text-blue-200">Home</a>
+      <a href="./destinations.html" class="hover:text-blue-200">Destinations</a>
+      <a href="./booking.html" class="hover:text-blue-200">Booking</a>
+      <a href="./contact.html" class="hover:text-blue-200">Contact</a>
+      <a href="./mybookings.html" class="hover:text-blue-200">My Bookings</a>
+    </nav>
+    <a href="./signin.html" class="bg-white text-blue-700 px-5 py-2 rounded-full font-semibold shadow hover:scale-105 transition transform hover:bg-blue-100">Sign In</a>
+  </header>
+
+  <!-- Booking Form -->
+  <section class="flex justify-center items-center mt-20 px-4">
+    <form id="bookingForm" onsubmit="handleBooking(event)" class="bg-white/90 backdrop-blur-md shadow-2xl rounded-3xl p-8 max-w-md w-full space-y-5 border border-blue-200" novalidate>
+      <h2 class="text-3xl font-bold text-center text-blue-700 mb-4">Book Your Trip ✈️</h2>
+
+      <!-- Destination -->
+      <label class="sr-only" for="destination">Destination</label>
+      <input name="destination" id="destination" type="text" placeholder="Destination (e.g. Paris, Bali, Goa)" required
+             class="w-full p-3 rounded-xl border border-blue-300 focus:ring-2 focus:ring-blue-400 transition" aria-label="Destination" />
+
+      <!-- Start Date -->
+      <label class="sr-only" for="startDate">Start Date</label>
+      <input name="startDate" id="startDate" type="date" placeholder="Start Date" required
+             class="w-full p-3 rounded-xl border border-blue-300 focus:ring-2 focus:ring-blue-400 transition" aria-label="Start date" />
+
+      <!-- End Date -->
+      <label class="sr-only" for="endDate">End Date</label>
+      <input name="endDate" id="endDate" type="date" placeholder="End Date" required
+             class="w-full p-3 rounded-xl border border-blue-300 focus:ring-2 focus:ring-blue-400 transition" aria-label="End date" />
+
+      <!-- Guests -->
+      <label class="sr-only" for="guests">Guests</label>
+      <input name="guests" id="guests" type="number" placeholder="Guests" min="1" value="1" required
+             class="w-full p-3 rounded-xl border border-blue-300 focus:ring-2 focus:ring-blue-400 transition" aria-label="Number of guests" />
+
+      <!-- Transport -->
+      <label class="sr-only" for="transport">Transport</label>
+      <select name="transport" id="transport" required
+              class="w-full p-3 rounded-xl border border-blue-300 focus:ring-2 focus:ring-blue-400 transition" aria-label="Mode of transport">
+        <option value="" disabled selected>Mode of Transport</option>
+        <option value="Flight">Flight</option>
+        <option value="Train">Train</option>
+        <option value="Bus">Bus</option>
+      </select>
+
+      <!-- Optional Email -->
+      <label class="sr-only" for="email">Email (optional)</label>
+      <input name="email" id="email" type="email" placeholder="Email (optional)" class="w-full p-3 rounded-xl border border-blue-300 focus:ring-2 focus:ring-blue-400 transition" aria-label="Email (optional)" />
+
+      <!-- Price preview -->
+      <div id="pricePreview" class="text-center text-gray-700 bg-blue-50 p-3 rounded-lg border border-blue-100">
+        Estimated price: <strong id="priceValue">$0.00</strong>
+      </div>
+
+      <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-blue-500 text-white px-6 py-3 rounded-2xl shadow-md hover:scale-105 hover:from-blue-700 hover:to-blue-600 transition font-semibold">
+        Confirm Booking
+      </button>
+    </form>
+  </section>
+
+  <script>
+    /* ============= Configuration ============= */
+    const BASE_PRICES = {
+      "Paris": 799,
+      "Tokyo": 999,
+      "Bali": 1099,
+      "Goa": 149,
+      "Manali": 129
+    };
+
+    const TRANSPORT_MULTIPLIER = {
+      "Flight": 1.25,
+      "Train": 1.0,
+      "Bus": 0.9
+    };
+
+    /* ============= Elements ============= */
+    const today = new Date().toISOString().split('T')[0];
+    const startInput = document.getElementById('startDate');
+    const endInput = document.getElementById('endDate');
+    const guestsInput = document.getElementById('guests');
+    const destInput = document.getElementById('destination');
+    const transportSelect = document.getElementById('transport');
+    const priceValueEl = document.getElementById('priceValue');
+
+    startInput.min = today;
+    endInput.min = today;
+
+    startInput.addEventListener('change', () => {
+      if(startInput.value) {
+        endInput.min = startInput.value;
+        if(endInput.value && endInput.value < startInput.value) {
+          endInput.value = startInput.value;
+        }
+      } else {
+        endInput.min = today;
+      }
+      updatePricePreview();
+    });
+
+    endInput.addEventListener('change', updatePricePreview);
+    guestsInput.addEventListener('input', updatePricePreview);
+    destInput.addEventListener('input', updatePricePreview);
+    transportSelect.addEventListener('change', updatePricePreview);
+
+    /* ============= Helpers ============= */
+    function calcNights(start, end) {
+      if(!start || !end) return 1;
+      const s = new Date(start);
+      const e = new Date(end);
+      const diffMs = e.getTime() - s.getTime();
+      const days = Math.round(diffMs / (1000 * 60 * 60 * 24));
+      return Math.max(1, days);
+    }
+
+    function currency(n){
+      return '$' + Number(n).toFixed(2);
+    }
+
+    function getBasePriceForDestination(name){
+      if(!name) return BASE_PRICES['Goa']; // fallback
+      if(BASE_PRICES[name]) return BASE_PRICES[name];
+      const lower = name.toLowerCase();
+      for(const key of Object.keys(BASE_PRICES)){
+        if(key.toLowerCase().startsWith(lower) || lower.includes(key.toLowerCase())) return BASE_PRICES[key];
+      }
+      return BASE_PRICES['Goa'];
+    }
+
+    /* ============= Price logic ============= */
+    function calculatePrice({ destination, startDate, endDate, guests, transport }) {
+      const nights = calcNights(startDate, endDate);
+      const base = getBasePriceForDestination(destination);
+      const guestsNum = Math.max(1, Number(guests) || 1);
+      const transportMult = TRANSPORT_MULTIPLIER[transport] || 1.0;
+
+      const nightly = base * transportMult;
+      const subtotal = nightly * nights * guestsNum;
+      const discount = (nights >= 7) ? subtotal * 0.05 : 0;
+      const total = subtotal - discount;
+
+      return {
+        nights,
+        base,
+        nightly,
+        subtotal,
+        discount,
+        total
+      };
+    }
+
+    function updatePricePreview(){
+      const payload = {
+        destination: destInput.value.trim(),
+        startDate: startInput.value,
+        endDate: endInput.value,
+        guests: guestsInput.value,
+        transport: transportSelect.value
+      };
+      const p = calculatePrice(payload);
+      priceValueEl.textContent = currency(p.total);
+    }
+    
+    //(put inside booking.html script block)
+  // auto-fill email if user is logged in
+  (function(){
+    const logged = localStorage.getItem('travelnow_loggedIn') === 'true';
+    const loggedEmail = localStorage.getItem('travelnow_loggedInEmail') || '';
+    if(logged && loggedEmail){
+      const emailEl = document.getElementById('email');
+      if(emailEl){
+        emailEl.value = loggedEmail;
+        // optional: make readonly if you prefer
+        // emailEl.readOnly = true;
+      }
+    }
+  })();
+
+
+    /* ============= localStorage booking history ============= */
+    function saveBookingToStorage(booking){
+      const key = 'travelnow_bookings';
+      const arr = JSON.parse(localStorage.getItem(key) || '[]');
+      arr.unshift(booking); // newest first
+      localStorage.setItem(key, JSON.stringify(arr));
+    }
+
+    function generateRef(){
+      return 'BK' + Date.now().toString(36).toUpperCase().slice(-8);
+    }
+
+    /* ============= Form submit handler ============= */
+    function handleBooking(e){
+      e.preventDefault();
+
+      const destination = destInput.value.trim();
+      const startDate = startInput.value;
+      const endDate = endInput.value;
+      const guests = Number(guestsInput.value) || 1;
+      const transport = transportSelect.value;
+      const emailEl = document.getElementById('email');
+      const email = emailEl ? (emailEl.value.trim() || null) : null;
+
+      if(!destination || !startDate || !endDate || !guests || !transport) {
+        alert('Please fill all required fields.');
+        return;
+      }
+      if(new Date(endDate) < new Date(startDate)) {
+        alert('End date cannot be before start date.');
+        return;
+      }
+
+      const priceObj = calculatePrice({ destination, startDate, endDate, guests, transport });
+
+      const booking = {
+        id: generateRef(),
+        destination,
+        startDate,
+        endDate,
+        guests,
+        transport,
+        price: Number(priceObj.total),
+        created_at: new Date().toISOString(),
+        email
+      };
+
+      // persist booking locally
+      saveBookingToStorage(booking);
+      // save last id for quick success lookup
+      localStorage.setItem('travelnow_lastBookingId', booking.id);
+
+      // redirect to success page with booking ref
+      window.location.href = './success.html?ref=' + encodeURIComponent(booking.id);
+    }
+
+    // initialize preview on load
+    updatePricePreview();
+  </script>
+
+</body>
+</html>

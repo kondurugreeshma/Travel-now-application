@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Bookings - TravelNow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-b from-blue-200 via-blue-100 to-blue-200 min-h-screen font-sans">
+
+  <!-- Navbar -->
+  <header id="navHeader" class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-4 flex justify-between items-center shadow-lg sticky top-0 z-50">
+    <h1 class="text-2xl font-bold">TravelNow</h1>
+    <nav id="navLinks" class="space-x-6 hidden md:flex font-medium">
+      <a href="./index.html" class="hover:text-blue-200">Home</a>
+      <a href="./destinations.html" class="hover:text-blue-200">Destinations</a>
+      <a href="./booking.html" class="hover:text-blue-200">Booking</a>
+      <a href="./contact.html" class="hover:text-blue-200">Contact</a>
+      <a href="./mybookings.html" class="hover:text-blue-200">My Bookings</a>
+    </nav>
+    <div id="navAuthArea">
+      <a id="signinLink" href="./signin.html" class="bg-white text-blue-700 px-5 py-2 rounded-full font-semibold shadow hover:scale-105 transition hover:bg-blue-100">Sign In</a>
+    </div>
+  </header>
+
+  <main class="py-12 max-w-4xl mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center text-blue-700 mb-8">My Bookings</h2>
+
+    <div id="notLogged" class="bg-white/90 p-6 rounded-xl shadow-lg border border-blue-100 text-center hidden">
+      <p class="mb-4 text-gray-700">You need to be signed in to view your bookings.</p>
+      <div class="flex justify-center gap-3">
+        <a href="./signin.html" class="px-5 py-2 bg-blue-600 text-white rounded-xl">Sign In</a>
+        <a href="./signup.html" class="px-5 py-2 bg-white text-blue-700 rounded-xl border">Create account</a>
+      </div>
+    </div>
+
+    <div id="bookingsList" class="space-y-4"></div>
+
+    <div id="actions" class="text-center mt-6 hidden">
+      <button id="clearAll" class="px-5 py-2 bg-red-600 text-white rounded-xl">Clear My Bookings</button>
+      <button id="logoutBtn" class="ml-3 px-5 py-2 bg-gray-100 text-gray-800 rounded-xl border">Logout</button>
+    </div>
+  </main>
+
+  <script>
+    // utilities
+    function loggedInEmail(){
+      return localStorage.getItem('travelnow_loggedIn') === 'true' ? localStorage.getItem('travelnow_loggedInEmail') : null;
+    }
+
+    function renderNavForUser(email){
+      const navAuth = document.getElementById('navAuthArea');
+      navAuth.innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="text-sm hidden sm:inline">Hello, <strong>${email}</strong></span>
+          <a id="logoutTop" href="#" class="bg-white text-blue-700 px-4 py-2 rounded-full font-semibold shadow hover:scale-105 transition hover:bg-blue-100">Logout</a>
+        </div>
+      `;
+      document.getElementById('logoutTop').addEventListener('click', (e) => {
+        e.preventDefault();
+        doLogout();
+      });
+    }
+
+    function doLogout(){
+      localStorage.removeItem('travelnow_loggedIn');
+      localStorage.removeItem('travelnow_loggedInEmail');
+      // refresh page to show sign-in state
+      window.location.href = './index.html';
+    }
+
+    const KEY = 'travelnow_bookings';
+    const listEl = document.getElementById('bookingsList');
+    const notLogged = document.getElementById('notLogged');
+    const actions = document.getElementById('actions');
+
+    function loadAndRender(){
+      const email = loggedInEmail();
+      if(!email){
+        notLogged.classList.remove('hidden');
+        listEl.innerHTML = '';
+        actions.classList.add('hidden');
+        return;
+      }
+      notLogged.classList.add('hidden');
+      renderNavForUser(email);
+
+      const arr = JSON.parse(localStorage.getItem(KEY) || '[]');
+      // show only bookings that have matching email
+      const my = arr.filter(b => b.email && b.email.toLowerCase() === email.toLowerCase());
+
+      if(my.length === 0){
+        listEl.innerHTML = '<p class="text-center text-gray-600">You have no bookings yet. Make one from the booking page.</p>';
+      } else {
+        listEl.innerHTML = my.map(b => {
+          return `
+            <div class="bg-white p-4 rounded-xl shadow border border-blue-100 flex justify-between items-center">
+              <div>
+                <div class="text-sm text-gray-500">Ref: <strong>${b.id}</strong></div>
+                <div class="text-lg font-semibold text-blue-700">${b.destination}</div>
+                <div class="text-sm text-gray-700">${b.startDate} → ${b.endDate} • ${b.guests} guest(s) • ${b.transport}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-lg font-semibold">$${Number(b.price).toFixed(2)}</div>
+                <div class="mt-2 flex gap-2 justify-end">
+                  <button data-id="${b.id}" class="viewBtn px-3 py-1 bg-blue-600 text-white rounded">View</button>
+                  <button data-id="${b.id}" class="delBtn px-3 py-1 bg-red-100 text-red-700 rounded border border-red-200">Delete</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        // attach handlers
+        document.querySelectorAll('.delBtn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            deleteBooking(id);
+          });
+        });
+        document.querySelectorAll('.viewBtn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            window.location.href = './success.html?ref=' + encodeURIComponent(id);
+          });
+        });
+      }
+      actions.classList.remove('hidden');
+    }
+
+    function deleteBooking(id){
+      const arr = JSON.parse(localStorage.getItem(KEY) || '[]');
+      const newArr = arr.filter(b => b.id !== id);
+      localStorage.setItem(KEY, JSON.stringify(newArr));
+      loadAndRender();
+    }
+
+    document.getElementById('clearAll').addEventListener('click', () => {
+      if(!confirm('Delete all your bookings?')) return;
+      const email = loggedInEmail();
+      if(!email) return;
+      const arr = JSON.parse(localStorage.getItem(KEY) || '[]');
+      const newArr = arr.filter(b => !(b.email && b.email.toLowerCase() === email.toLowerCase()));
+      localStorage.setItem(KEY, JSON.stringify(newArr));
+      loadAndRender();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      doLogout();
+    });
+
+    // run
+    loadAndRender();
+  </script>
+</body>
+</html>

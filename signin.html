@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign In - TravelNow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-gradient-to-b from-blue-200 via-blue-100 to-blue-200 min-h-screen">
+
+  <!-- Navbar -->
+  <header class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-4 flex justify-between items-center shadow-lg sticky top-0 z-50">
+    <h1 class="text-2xl font-bold">TravelNow</h1>
+    <nav class="space-x-6 hidden md:flex font-medium">
+      <a href="./index.html" class="hover:text-blue-200">Home</a>
+      <a href="./destinations.html" class="hover:text-blue-200">Destinations</a>
+      <a href="./booking.html" class="hover:text-blue-200">Booking</a>
+      <a href="./contact.html" class="hover:text-blue-200">Contact</a>
+      <a href="./mybookings.html" class="hover:text-blue-200">My Bookings</a>
+    </nav>
+    <a href="./signin.html" class="bg-white text-blue-700 px-5 py-2 rounded-full font-semibold shadow hover:scale-105 transition hover:bg-blue-100">Sign In</a>
+  </header>
+
+  <!-- Sign In Form -->
+  <section class="flex justify-center items-center mt-16 px-4">
+    <form id="signinForm" class="bg-white/90 backdrop-blur-md shadow-2xl rounded-3xl p-8 w-full max-w-md space-y-6 border border-blue-200" autocomplete="on">
+      <h2 class="text-3xl font-bold text-center text-blue-700">Sign In</h2>
+
+      <!-- Email -->
+      <div>
+        <label class="block text-gray-700 font-medium mb-1" for="email">Email</label>
+        <input type="email" id="email" required
+          class="w-full p-3 rounded-xl border bg-white border-blue-300 focus:ring-2 focus:ring-blue-400 transition"
+          placeholder="Enter your email" />
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label class="block text-gray-700 font-medium mb-1" for="password">Password</label>
+        <div class="relative">
+          <input type="password" id="password" required
+            class="w-full p-3 rounded-xl border bg-white border-blue-300 focus:ring-2 focus:ring-blue-400 transition"
+            placeholder="Enter your password" />
+        </div>
+      </div>
+
+      <!-- Remember Me -->
+      <div class="flex items-center gap-2">
+        <input type="checkbox" id="rememberMe" class="h-4 w-4" />
+        <label for="rememberMe" class="text-gray-700 text-sm">Remember Me</label>
+      </div>
+
+      <!-- Message area -->
+      <p id="errorMsg" class="text-red-600 text-center hidden"></p>
+      <p id="successMsg" class="text-green-600 text-center hidden"></p>
+
+      <!-- Sign In Button -->
+      <button type="submit"
+        class="w-full bg-gradient-to-r from-blue-600 to-blue-500 text-white px-6 py-3 rounded-2xl shadow-md hover:scale-105 hover:from-blue-700 hover:to-blue-600 transition font-semibold">
+        Sign In
+      </button>
+
+      <!-- No account -->
+      <p class="text-center text-sm text-gray-700">
+        Don't have an account?
+        <a href="./signup.html" class="text-blue-600 font-semibold hover:underline">Sign Up</a>
+      </p>
+    </form>
+  </section>
+
+  <script>
+    // Helpers to read/write users (supports both travelnow_users array and legacy travelnow_user)
+    function getAllUsers() {
+      // try array key first
+      const arr = JSON.parse(localStorage.getItem('travelnow_users') || 'null');
+      if (Array.isArray(arr)) return arr;
+      // fallback to single user key (legacy)
+      const single = JSON.parse(localStorage.getItem('travelnow_user') || 'null');
+      if (single && single.email) return [single];
+      return [];
+    }
+    function setUsers(usersArr){
+      localStorage.setItem('travelnow_users', JSON.stringify(usersArr));
+    }
+
+    // seed a demo user if no users present (safe for demo)
+    (function seedDemo(){
+      const users = getAllUsers();
+      if (!users || users.length === 0) {
+        const demo = { name: 'Demo User', email: 'user@example.com', password: '123456', created_at: new Date().toISOString() };
+        setUsers([demo]);
+      }
+    })();
+
+    // if already logged in, redirect
+    if (localStorage.getItem('travelnow_loggedIn') === 'true') {
+      // already logged-in — go to home
+      window.location.href = './index.html';
+    }
+
+    const form = document.getElementById('signinForm');
+    const errorMsg = document.getElementById('errorMsg');
+    const successMsg = document.getElementById('successMsg');
+
+    function showError(msg){
+      successMsg.classList.add('hidden');
+      errorMsg.textContent = msg;
+      errorMsg.classList.remove('hidden');
+    }
+    function showSuccess(msg){
+      errorMsg.classList.add('hidden');
+      successMsg.textContent = msg;
+      successMsg.classList.remove('hidden');
+    }
+    function clearMessages(){
+      errorMsg.classList.add('hidden');
+      successMsg.classList.add('hidden');
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      clearMessages();
+
+      const rawEmail = (document.getElementById('email').value || '');
+      const rawPassword = (document.getElementById('password').value || '');
+      const remember = document.getElementById('rememberMe').checked;
+
+      const email = rawEmail.trim().toLowerCase();
+      const password = rawPassword;
+
+      if (!email || !password) {
+        showError('Please enter both email and password.');
+        return;
+      }
+
+      const users = getAllUsers();
+      // find matching user (case-insensitive)
+      const user = users.find(u => (u.email || '').toString().trim().toLowerCase() === email);
+
+      if (!user) {
+        showError('No account found with this email. Please sign up.');
+        return;
+      }
+
+      if ((user.password || '').toString() !== password.toString()) {
+        showError('Invalid password. Please try again.');
+        return;
+      }
+
+      // success: set session flags
+      localStorage.setItem('travelnow_loggedIn', 'true');
+      localStorage.setItem('travelnow_loggedInEmail', user.email);
+      localStorage.setItem('travelnow_loggedInName', user.name || '');
+
+      if (remember) {
+        localStorage.setItem('travelnow_rememberEmail', user.email);
+      } else {
+        localStorage.removeItem('travelnow_rememberEmail');
+      }
+
+      // Show success message and redirect to index
+      showSuccess('Sign in successful — redirecting to home...');
+      // Small delay so user sees the success message (short)
+      setTimeout(() => {
+        window.location.href = './index.html';
+      }, 500);
+    });
+
+    // prefill remembered email if exists
+    (function prefill(){
+      const rem = localStorage.getItem('travelnow_rememberEmail');
+      if (rem) {
+        const emailInput = document.getElementById('email');
+        if (emailInput) emailInput.value = rem;
+        document.getElementById('rememberMe').checked = true;
+      }
+    })();
+  </script>
+
+</body>
+</html>

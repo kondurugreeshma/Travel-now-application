@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Destinations - TravelNow</title>
+  <meta name="description" content="Browse travel destinations — flights, trains and buses. Search, filter and sort travel options." />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-gray-50 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-blue-600 text-white p-4 shadow">
+    <div class="container mx-auto flex items-center justify-between">
+      <h1 class="text-2xl font-bold">TravelNow — Destinations</h1>
+      <nav class="space-x-4 hidden md:flex items-center">
+        <a href="./index.html" class="hover:underline">Home</a>
+        <a href="./booking.html" class="hover:underline">Booking</a>
+        <a href="./mybookings.html" class="hover:underline">My Bookings</a>
+        <a href="./contact.html" class="hover:underline">Contact</a>
+      </nav>
+      <a href="./signin.html" class="ml-4 bg-white text-blue-700 px-4 py-2 rounded-full font-semibold shadow">Sign In</a>
+    </div>
+  </header>
+
+  <!-- Controls: search + filters + sort -->
+  <section class="container mx-auto px-6 mt-8">
+    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+      <div class="flex flex-col md:flex-row md:items-center md:gap-4">
+        <!-- Search -->
+        <div class="flex-1 mb-3 md:mb-0">
+          <label for="searchInput" class="sr-only">Search destinations</label>
+          <input id="searchInput" type="search" placeholder="Search destinations (name, tag, price) — e.g. beach, hill, 149"
+                 class="w-full p-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-300" />
+        </div>
+
+        <!-- Transport filters (Ship removed) -->
+        <div class="flex items-center gap-3 mb-3 md:mb-0">
+          <label class="text-sm font-medium mr-2">Transport:</label>
+          <label class="inline-flex items-center gap-2">
+            <input type="checkbox" class="transportFilter" value="Flight" checked />
+            <span class="text-sm">Flight</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="checkbox" class="transportFilter" value="Train" checked />
+            <span class="text-sm">Train</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="checkbox" class="transportFilter" value="Bus" checked />
+            <span class="text-sm">Bus</span>
+          </label>
+        </div>
+
+        <!-- Sort -->
+        <div class="w-full md:w-56">
+          <label for="sortSelect" class="sr-only">Sort</label>
+          <select id="sortSelect" class="w-full p-3 rounded-xl border border-gray-200">
+            <option value="default">Sort: Recommended</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations Grid -->
+  <main class="container mx-auto px-6 py-8">
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- 1 Paris -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden" 
+               data-name="Paris"
+               data-tags="romance,city,europe,art"
+               data-price="799"
+               data-transport="Flight">
+        <img src="./assets/image/Paris.jpg" alt="Eiffel Tower in Paris" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Paris</h3>
+          <p class="text-gray-600 mt-1">$799 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Paris" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 Tokyo -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden" 
+               data-name="Tokyo"
+               data-tags="city,asia,technology,food"
+               data-price="999"
+               data-transport="Flight">
+        <img src="./assets/image/tokyo.jpg" alt="Tokyo skyline" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Tokyo</h3>
+          <p class="text-gray-600 mt-1">$999 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Tokyo" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 Bali -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden" 
+               data-name="Bali"
+               data-tags="beach,asia,relax"
+               data-price="1099"
+               data-transport="Flight">
+        <img src="./assets/image/bali.jpg" alt="Bali beach" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Bali</h3>
+          <p class="text-gray-600 mt-1">$1099 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Bali" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 Rome -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden" 
+               data-name="Rome"
+               data-tags="history,europe,architecture"
+               data-price="699"
+               data-transport="Flight,Train">
+        <img src="./assets/image/rome.jpg" alt="Colosseum in Rome" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Rome</h3>
+          <p class="text-gray-600 mt-1">$699 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight, Train</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Rome" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 Dubai -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden" 
+               data-name="Dubai"
+               data-tags="luxury,desert,shopping,uae"
+               data-price="1399"
+               data-transport="Flight">
+        <img src="./assets/image/dubai.jpg" alt="Burj Khalifa in Dubai" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Dubai</h3>
+          <p class="text-gray-600 mt-1">$1399 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Dubai" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 New York -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden" 
+               data-name="New York"
+               data-tags="city,usa,urban"
+               data-price="1299"
+               data-transport="Flight">
+        <img src="./assets/image/newyork.jpg" alt="New York skyline" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">New York</h3>
+          <p class="text-gray-600 mt-1">$1299 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=New%20York" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7 Mumbai -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Mumbai"
+               data-tags="city,india,beach,urban"
+               data-price="199"
+               data-transport="Flight,Train,Bus">
+        <img src="./assets/image/mumbai.jpg" alt="Mumbai city view" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Mumbai, India</h3>
+          <p class="text-gray-600 mt-1">$199 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight, Train, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Mumbai" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8 Hyderabad -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Hyderabad"
+               data-tags="charminar,food,heritage"
+               data-price="179"
+               data-transport="Flight,Train,Bus">
+        <img src="./assets/image/hyderabad.jpg" alt="Hyderabad landmarks" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Hyderabad, India</h3>
+          <p class="text-gray-600 mt-1">$179 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight, Train, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Hyderabad" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9 Jaipur -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Jaipur"
+               data-tags="heritage,pinkcity,forts"
+               data-price="159"
+               data-transport="Train,Bus">
+        <img src="./assets/image/jaipur.jpg" alt="Hawa Mahal in Jaipur" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Jaipur, India</h3>
+          <p class="text-gray-600 mt-1">$159 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Train, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Jaipur" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 Kerala Backwaters -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Kerala Backwaters"
+               data-tags="backwaters,houseboat,relax"
+               data-price="189"
+               data-transport="Train,Bus">
+        <img src="./assets/image/kerala back waters.jpg" alt="Kerala backwaters houseboat" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Kerala Backwaters</h3>
+          <p class="text-gray-600 mt-1">$189 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Train, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Kerala%20Backwaters" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 Delhi -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Delhi"
+               data-tags="capital,historical,city"
+               data-price="169"
+               data-transport="Flight,Train,Bus">
+        <img src="./assets/image/delhi.jpg" alt="India Gate in Delhi" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Delhi, India</h3>
+          <p class="text-gray-600 mt-1">$169 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight, Train, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Delhi" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 Ooty -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Ooty"
+               data-tags="hillstation,tea,train"
+               data-price="149"
+               data-transport="Train,Bus">
+        <img src="./assets/image/ooty.jpg" alt="Ooty hill station" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Ooty, India</h3>
+          <p class="text-gray-600 mt-1">$149 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Train, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Ooty" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 13 Shimla -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Shimla"
+               data-tags="snow,hillstation,toytrain"
+               data-price="169"
+               data-transport="Train,Bus">
+        <img src="./assets/image/shimla.jpg" alt="Shimla mountains" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Shimla, India</h3>
+          <p class="text-gray-600 mt-1">$169 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Train, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Shimla" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 Pondicherry -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Pondicherry"
+               data-tags="beach,frenchcolony,relax"
+               data-price="129"
+               data-transport="Bus">
+        <img src="./assets/image/pondicherry.jpg" alt="Pondicherry beach" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Pondicherry, India</h3>
+          <p class="text-gray-600 mt-1">$129 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Pondicherry" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 15 Kolkata -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Kolkata"
+               data-tags="culture,heritage,city"
+               data-price="159"
+               data-transport="Flight,Train,Bus">
+        <img src="./assets/image/kolkata.jpg" alt="Kolkata Victoria Memorial" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Kolkata, India</h3>
+          <p class="text-gray-600 mt-1">$159 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight, Train, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Kolkata" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 16 Mysore -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Mysore"
+               data-tags="palace,history,heritage"
+               data-price="139"
+               data-transport="Train,Bus">
+        <img src="./assets/image/mysore.jpg" alt="Mysore palace" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Mysore, India</h3>
+          <p class="text-gray-600 mt-1">$139 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Train, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Mysore" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 17 Leh -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Leh"
+               data-tags="mountains,adventure,ladakh,trek"
+               data-price="249"
+               data-transport="Flight,Bus">
+        <img src="./assets/image/leh.jpg" alt="Leh mountains" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Leh, Ladakh</h3>
+          <p class="text-gray-600 mt-1">$249 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Leh" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 18 Varanasi -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Varanasi"
+               data-tags="spiritual,ganga,heritage,temples"
+               data-price="119"
+               data-transport="Train,Bus">
+        <img src="./assets/image/varanasi.jpg" alt="Varanasi ghats" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Varanasi, India</h3>
+          <p class="text-gray-600 mt-1">$119 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Train, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Varanasi" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 19 Agra -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Agra"
+               data-tags="tajmahal,heritage,history"
+               data-price="99"
+               data-transport="Train,Bus">
+        <img src="./assets/image/agra.jpg" alt="Taj Mahal, Agra" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Agra, India</h3>
+          <p class="text-gray-600 mt-1">$99 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Train, Bus</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Agra" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 20 Andaman (Ship removed — now Flight only) -->
+      <article class="dest-card bg-white shadow rounded-xl overflow-hidden"
+               data-name="Andaman"
+               data-tags="islands,beach,scuba,relax"
+               data-price="1199"
+               data-transport="Flight">
+        <img src="./assets/image/andaman.jpg" alt="Andaman islands" class="h-56 w-full object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-xl text-blue-700">Andaman Islands</h3>
+          <p class="text-gray-600 mt-1">$1199 / person</p>
+          <p class="text-sm text-gray-500 mt-2">Transport: Flight</p>
+          <div class="mt-4 flex gap-3">
+            <a href="./booking.html?dest=Andaman" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+            <button class="px-4 py-2 border rounded-md text-sm text-gray-600 viewBtn">View</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t mt-8 py-6">
+    <div class="container mx-auto px-6 text-center text-gray-600">
+      © <span id="year"></span> TravelNow — Crafted for demo & portfolio
+    </div>
+  </footer>
+
+  <!-- JS: search, filter, sort, view handlers -->
+  <script>
+    // populate footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const searchInput = document.getElementById('searchInput');
+    const cardsContainer = document.getElementById('grid');
+    const cards = Array.from(document.querySelectorAll('.dest-card'));
+    const transportCheckboxes = Array.from(document.querySelectorAll('.transportFilter'));
+    const sortSelect = document.getElementById('sortSelect');
+
+    // normalize helper
+    function norm(s){ return (s || '').toString().toLowerCase().trim(); }
+
+    // apply filters and sort
+    function applyFiltersAndSort(){
+      const q = norm(searchInput.value);
+      // which transports are allowed
+      const allowedTransports = transportCheckboxes.filter(cb => cb.checked).map(cb => cb.value);
+      // filtered array
+      let filtered = cards.filter(card => {
+        const name = norm(card.dataset.name);
+        const tags = norm(card.dataset.tags);
+        const price = norm(card.dataset.price);
+        const transports = norm(card.dataset.transport); // e.g. "flight,train"
+
+        // search match (name OR tags OR price includes)
+        const matchesQuery = !q || name.includes(q) || tags.includes(q) || price.includes(q);
+
+        // transport match: at least one of allowedTransports present in card's transport list
+        const hasTransport = allowedTransports.length === 0 ? true :
+          allowedTransports.some(t => transports.includes(t.toLowerCase()));
+
+        return matchesQuery && hasTransport;
+      });
+
+      // sort
+      const sortVal = sortSelect.value;
+      if(sortVal === 'price-asc'){
+        filtered.sort((a,b) => Number(a.dataset.price) - Number(b.dataset.price));
+      } else if(sortVal === 'price-desc'){
+        filtered.sort((a,b) => Number(b.dataset.price) - Number(a.dataset.price));
+      } // default: keep DOM order
+
+      // render: hide all then append filtered in order
+      cards.forEach(c => c.style.display = 'none');
+      filtered.forEach(c => {
+        c.style.display = '';
+        cardsContainer.appendChild(c); // move in DOM to reflect sort order
+      });
+    }
+
+    // events
+    searchInput.addEventListener('input', applyFiltersAndSort);
+    transportCheckboxes.forEach(cb => cb.addEventListener('change', applyFiltersAndSort));
+    sortSelect.addEventListener('change', applyFiltersAndSort);
+
+    // view details: show a simple modal-like overlay (lightweight)
+    function attachViewHandlers(){
+      document.querySelectorAll('.viewBtn').forEach(btn => {
+        // avoid attaching duplicate handlers
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', (e) => {
+          const card = e.target.closest('.dest-card');
+          const name = card.dataset.name;
+          const price = card.dataset.price;
+          const tags = card.dataset.tags;
+          const transport = card.dataset.transport;
+          // simple modal content
+          const modal = document.createElement('div');
+          modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4';
+          modal.innerHTML = `
+            <div class="bg-white rounded-xl shadow-xl max-w-lg w-full overflow-hidden">
+              <div class="p-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="text-xl font-bold text-blue-700">${name}</h3>
+                    <p class="text-sm text-gray-600 mt-1">${tags}</p>
+                  </div>
+                  <button id="closeModal" class="text-gray-500 hover:text-gray-800">✕</button>
+                </div>
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <p class="text-sm text-gray-600">Price</p>
+                    <p class="font-semibold text-lg">$${Number(price).toFixed(2)}</p>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-600">Transport</p>
+                    <p class="font-semibold">${transport}</p>
+                  </div>
+                </div>
+                <div class="mt-6 flex gap-3">
+                  <a href="./booking.html?dest=${encodeURIComponent(name)}" class="flex-1 text-center bg-blue-600 text-white px-4 py-2 rounded-md">Book Now</a>
+                  <button id="closeBtn" class="flex-1 border rounded-md px-4 py-2">Close</button>
+                </div>
+              </div>
+            </div>
+          `;
+          document.body.appendChild(modal);
+          modal.querySelector('#closeModal').addEventListener('click', () => modal.remove());
+          modal.querySelector('#closeBtn').addEventListener('click', () => modal.remove());
+          // close on overlay click
+          modal.addEventListener('click', (ev) => { if(ev.target === modal) modal.remove(); });
+        });
+      });
+    }
+
+    // initial
+    attachViewHandlers();
+    applyFiltersAndSort();
+  </script>
+
+</body>
+</html>

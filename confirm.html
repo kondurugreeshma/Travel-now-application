@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Confirm Booking - TravelNow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-gradient-to-b from-blue-200 via-blue-100 to-blue-200 min-h-screen">
+
+  <header class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-4 flex justify-between items-center shadow-lg sticky top-0 z-50">
+    <h1 class="text-2xl font-bold">TravelNow</h1>
+    <nav class="space-x-6 hidden md:flex font-medium">
+      <a href="./index.html" class="hover:text-blue-200">Home</a>
+      <a href="./destinations.html" class="hover:text-blue-200">Destinations</a>
+      <a href="./booking.html" class="hover:text-blue-200">Booking</a>
+      <a href="./contact.html" class="hover:text-blue-200">Contact</a>
+        <!-- add this inside your <nav> with other links -->
+      <a href="./mybookings.html" class="hover:text-blue-200">My Bookings</a>
+    </nav>
+    <a href="./signin.html" class="bg-white text-blue-700 px-5 py-2 rounded-full font-semibold shadow hover:scale-105 transition transform hover:bg-blue-100">Sign In</a>
+  </header>
+
+  <main class="flex items-center justify-center py-20">
+    <div id="container" class="bg-white/90 p-8 rounded-3xl shadow-2xl max-w-2xl w-full border border-blue-200">
+      <h2 class="text-3xl font-bold text-center text-blue-700 mb-6">Confirm Your Booking</h2>
+
+      <div id="summary" class="space-y-3 text-gray-700">
+        <!-- summary injected by JS -->
+      </div>
+
+      <div id="actions" class="mt-6 flex gap-4 justify-center">
+        <!-- buttons added by JS -->
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // read temporary booking
+    const booking = JSON.parse(localStorage.getItem('travelnow_booking') || 'null');
+    const summary = document.getElementById('summary');
+    const actions = document.getElementById('actions');
+
+    if (!booking) {
+      summary.innerHTML = '<p class="text-red-600">No booking data found. Please go back to the booking page and fill the form.</p>';
+      actions.innerHTML = `<a href="./booking.html" class="px-6 py-3 bg-blue-600 text-white rounded-xl">Go to Booking</a>`;
+    } else {
+      // compute simple price example (replace with your pricing logic)
+      const basePrices = { 'Paris': 799, 'Tokyo': 999, 'Bali': 1099 };
+      const base = basePrices[booking.destination] || 799;
+      const nights = (new Date(booking.endDate) - new Date(booking.startDate)) / (1000*60*60*24) || 1;
+      const guests = booking.guests || 1;
+      const total = Math.max(1, nights) * base * guests;
+
+      summary.innerHTML = `
+        <p><strong>Booking ID:</strong> <span class="text-blue-700">${booking.id}</span></p>
+        <p><strong>Destination:</strong> ${booking.destination}</p>
+        <p><strong>Dates:</strong> ${booking.startDate} → ${booking.endDate} (${Math.max(1,nights)} nights)</p>
+        <p><strong>Guests:</strong> ${guests}</p>
+        <p><strong>Transport:</strong> ${booking.transport}</p>
+        <p><strong>Estimated Total:</strong> $${total.toFixed(2)}</p>
+      `;
+
+      // actions: Confirm and Edit
+      actions.innerHTML = `
+        <button id="confirmBtn" class="px-6 py-3 bg-green-600 text-white rounded-2xl font-semibold hover:scale-105 transition">Confirm Booking</button>
+        <a href="./booking.html" id="editBtn" class="px-6 py-3 bg-gray-200 text-gray-800 rounded-2xl font-semibold hover:scale-105 transition">Edit</a>
+      `;
+
+      document.getElementById('confirmBtn').addEventListener('click', () => {
+        // save booking to bookings list
+        const existing = JSON.parse(localStorage.getItem('travelnow_bookings') || '[]');
+        existing.push(booking);
+        localStorage.setItem('travelnow_bookings', JSON.stringify(existing));
+
+        // optionally clear temporary booking
+        localStorage.removeItem('travelnow_booking');
+
+        // save lastBookingId so success page can show it
+        localStorage.setItem('travelnow_lastBookingId', booking.id);
+
+        // go to success page
+        window.location.href = './success.html';
+      });
+    }
+  </script>
+
+</body>
+</html>
